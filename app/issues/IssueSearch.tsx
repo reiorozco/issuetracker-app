@@ -17,7 +17,9 @@ function IssueSearch() {
   // Keep the latest searchParams available inside the debounced callback
   // without making it a dependency (which would re-fire on every URL change).
   const paramsRef = useRef(searchParams);
-  paramsRef.current = searchParams;
+  useEffect(() => {
+    paramsRef.current = searchParams;
+  }, [searchParams]);
 
   // Debounce typing → URL update (resets pagination, preserves other params).
   useEffect(() => {

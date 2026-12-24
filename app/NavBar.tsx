@@ -65,7 +65,7 @@ function AuthStatus() {
         <DropdownMenu.Trigger>
           <Avatar
             fallback="?"
-            src={session?.user?.image!}
+            src={session?.user?.image ?? undefined}
             size="2"
             radius="full"
             className="cursor-pointer"
