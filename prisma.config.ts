@@ -2,7 +2,7 @@ import path from "node:path";
 import { config } from "dotenv";
 import { defineConfig } from "prisma/config";
 
-config({ path: ".env.local" });
+config({ path: ".env.local", quiet: true });
 
 // `process.env` instead of `env()`: `prisma generate` (postinstall, CI) does not
 // need a database URL, but `env()` throws when the variable is missing.
