@@ -9,7 +9,7 @@ export function formatDate(date: Date): string {
   return dateFormatter.format(date);
 }
 
-const MAX_INT_ID = 2_147_483_647; // MySQL signed INT, the type of Issue.id
+const MAX_INT_ID = 2_147_483_647; // Postgres INTEGER (SERIAL), the type of Issue.id
 
 /**
  * Parses an issue id from a route segment. Returns null unless the segment is
