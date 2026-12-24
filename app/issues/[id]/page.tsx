@@ -4,6 +4,7 @@ import { getServerSession } from "next-auth";
 import { Box, Flex, Grid } from "@radix-ui/themes";
 import { prisma } from "@/prisma/client";
 import authOptions from "@/app/auth/authOptions";
+import { isAdmin } from "@/app/auth/isAdmin";
 import EditIssueButton from "@/app/issues/[id]/EditIssueButton";
 import IssueDetails from "@/app/issues/[id]/IssueDetails";
 import DeleteIssueButton from "@/app/issues/[id]/DeleteIssueButton";
@@ -39,7 +40,7 @@ async function IssueDetailPage({ params }: Props) {
             <AssigneeSelect issue={issue} />
             <StatusSelect issue={issue} />
             <EditIssueButton issueId={issue.id} />
-            <DeleteIssueButton issueId={issue.id} />
+            {isAdmin(session) && <DeleteIssueButton issueId={issue.id} />}
           </Flex>
         </Box>
       )}

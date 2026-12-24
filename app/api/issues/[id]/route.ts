@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import { patchIssueSchema } from "@/app/validationSchemas";
 import { prisma } from "@/prisma/client";
 import authOptions from "@/app/auth/authOptions";
+import { isAdmin } from "@/app/auth/isAdmin";
 import { parseIssueId } from "@/app/utils";
 import { readJson } from "@/app/api/_lib/readJson";
 
@@ -61,6 +62,12 @@ export async function DELETE(request: NextRequest, { params }: Context) {
   const session = await getServerSession(authOptions);
   if (!session) {
     return NextResponse.json({}, { status: 401 });
+  }
+  if (!isAdmin(session)) {
+    return NextResponse.json(
+      { error: "Only admins can delete issues." },
+      { status: 403 },
+    );
   }
 
   const id = parseIssueId((await params).id);
