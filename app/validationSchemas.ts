@@ -16,8 +16,3 @@ export const patchIssueSchema = z.object({
     .nullable(),
   status: z.enum(["OPEN", "IN_PROGRESS", "CLOSED"]).optional(),
 });
-
-export const validationSchemas = z.object({
-  title: z.string().min(1).max(255),
-  description: z.string().min(1),
-});
