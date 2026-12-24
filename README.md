@@ -39,7 +39,7 @@
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 18+
+- Node.js 22+
 - A database supported by Prisma (e.g. MySQL/PostgreSQL)
 - Google OAuth credentials
 
