@@ -21,7 +21,7 @@ async function IssuesPage({ searchParams }: Props) {
   const search = query.q?.trim();
   const where: Prisma.IssueWhereInput = {
     status: validStatus,
-    ...(search ? { title: { contains: search } } : {}),
+    ...(search ? { title: { contains: search, mode: "insensitive" } } : {}),
   };
   const isValidSortOrder = Object.values(Prisma.SortOrder).includes(
     query.sortOrder,

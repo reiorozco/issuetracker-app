@@ -23,11 +23,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://issue-tracker-app-blue.vercel.app"),
   title: "Issue Tracker",
   description:
-    "Full-stack issue tracking dashboard built with Next.js, Prisma and MySQL.",
+    "Full-stack issue tracking dashboard built with Next.js, Prisma and PostgreSQL.",
   openGraph: {
     title: "Issue Tracker — Next.js Full-Stack Dashboard",
     description:
-      "Issue tracking dashboard with charts, filtering, sorting, pagination and a status workflow. Next.js 16 (App Router), Prisma, MySQL and NextAuth.",
+      "Issue tracking dashboard with charts, filtering, sorting, pagination and a status workflow. Next.js 16 (App Router), Prisma, PostgreSQL and NextAuth.",
     url: "https://issue-tracker-app-blue.vercel.app",
     type: "website",
     images: ["/og.png"],

@@ -29,7 +29,7 @@
 ## 🛠️ Tech Stack
 
 - **Framework:** Next.js (App Router) · TypeScript
-- **Database / ORM:** MySQL · Prisma
+- **Database / ORM:** PostgreSQL (Neon) · Prisma
 - **Auth:** NextAuth.js (Google provider)
 - **UI:** Radix UI Themes · Tailwind utilities
 - **Data:** TanStack Query · Axios
@@ -40,7 +40,7 @@
 
 ### Prerequisites
 - Node.js 22+
-- A database supported by Prisma (e.g. MySQL/PostgreSQL)
+- A PostgreSQL database (production uses Neon via the Vercel Marketplace)
 - Google OAuth credentials
 
 ### Installation
