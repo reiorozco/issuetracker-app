@@ -40,3 +40,7 @@ export const metadata: Metadata = {
   title: "Issue Tracker - Dashboard",
   description: "View a summary of project issues.",
 };
+
+// Counters must reflect the current data, and the build must not need a
+// reachable database to prerender this page.
+export const dynamic = "force-dynamic";
