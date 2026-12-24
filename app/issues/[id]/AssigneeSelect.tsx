@@ -4,6 +4,8 @@ import React from "react";
 import axios from "axios";
 import toast from "react-hot-toast";
 import { Issue, User } from "@prisma/client";
+
+type Assignee = Pick<User, "id" | "name" | "image">;
 import { Select, Skeleton } from "@radix-ui/themes";
 import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
@@ -44,7 +46,7 @@ function AssigneeSelect({ issue }: { issue: Issue }) {
             <Select.Item value="0">Unassigned</Select.Item>
 
             {users?.map((user) => (
-              <Select.Item key={user.email} value={user.id}>
+              <Select.Item key={user.id} value={user.id}>
                 {user.name}
               </Select.Item>
             ))}
@@ -56,7 +58,7 @@ function AssigneeSelect({ issue }: { issue: Issue }) {
 }
 
 const useUsers = () =>
-  useQuery<User[]>({
+  useQuery<Assignee[]>({
     queryKey: ["users"],
     queryFn: () => axios.get("/api/users").then((res) => res.data),
     staleTime: 60 * 1000, //60s

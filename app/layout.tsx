@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Issue Tracker — Next.js Full-Stack Dashboard",
     description:
-      "Issue tracking dashboard with charts, filtering, sorting, pagination and a status workflow. Next.js 15 (App Router), Prisma, MySQL and NextAuth.",
+      "Issue tracking dashboard with charts, filtering, sorting, pagination and a status workflow. Next.js 16 (App Router), Prisma, MySQL and NextAuth.",
     url: "https://issue-tracker-app-blue.vercel.app",
     type: "website",
     images: ["/og.png"],

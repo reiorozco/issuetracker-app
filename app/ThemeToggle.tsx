@@ -1,22 +1,36 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useSyncExternalStore } from "react";
 import { IconButton } from "@radix-ui/themes";
 import { MdDarkMode, MdLightMode } from "react-icons/md";
 
 type Appearance = "light" | "dark";
 
-function ThemeToggle() {
-  const [theme, setTheme] = useState<Appearance>("light");
-  const [mounted, setMounted] = useState(false);
+// The theme lives on <html> (set before paint by ThemeScript), so read it as an
+// external store instead of copying it into state from an effect.
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+  return () => observer.disconnect();
+}
 
-  useEffect(() => {
-    const current = document.documentElement.classList.contains("dark")
-      ? "dark"
-      : "light";
-    setTheme(current);
-    setMounted(true);
-  }, []);
+const getSnapshot = (): Appearance =>
+  document.documentElement.classList.contains("dark") ? "dark" : "light";
+
+// Unknown on the server: render hidden until hydrated to avoid an icon mismatch.
+const getServerSnapshot = (): Appearance | null => null;
+
+function ThemeToggle() {
+  const current = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot,
+  );
+  const mounted = current !== null;
+  const theme: Appearance = current ?? "light";
 
   const toggle = () => {
     const next: Appearance = theme === "dark" ? "light" : "dark";
@@ -31,8 +45,6 @@ function ThemeToggle() {
     } catch {
       // ignore storage failures (private mode, etc.)
     }
-
-    setTheme(next);
   };
 
   return (

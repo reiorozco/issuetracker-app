@@ -39,7 +39,7 @@
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 18+
+- Node.js 22+
 - A database supported by Prisma (e.g. MySQL/PostgreSQL)
 - Google OAuth credentials
 
@@ -58,7 +58,12 @@ NEXTAUTH_URL=http://localhost:3000
 NEXTAUTH_SECRET=your_secret
 GOOGLE_CLIENT_ID=your_google_client_id
 GOOGLE_CLIENT_SECRET=your_google_client_secret
+# Comma-separated emails allowed to delete issues (empty = nobody)
+ADMIN_EMAILS=you@example.com
 ```
+
+Any signed-in Google account can create, edit, assign and change the status of
+issues; deleting is limited to the emails in `ADMIN_EMAILS`.
 
 ### Database & run
 ```bash
